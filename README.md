@@ -15,7 +15,6 @@ Documentation: http://rhash.anz.ru/manpage.php
 
 RHash is a console utility for computing and verifying hash sums of files. It supports CRC32, MD4, MD5, SHA1, SHA256, SHA512, SHA3, Tiger, TTH, Torrent BTIH, AICH, ED2K, GOST R 34.11-94, RIPEMD-160, HAS-160, EDON-R 256/512, WHIRLPOOL and SNEFRU hash sums.
 
-
 Current build status
 ====================
 
@@ -72,73 +71,31 @@ conda config --add channels conda-forge
 conda config --set channel_priority strict
 ```
 
-How to use
-----------
-
-<details>
-<summary>With conda</summary>
+Once the `conda-forge` channel has been enabled, `rhash` can be installed with `conda`:
 
 ```
 conda install rhash
 ```
 
-</details>
-
-<details>
-<summary>With mamba</summary>
+or with `mamba`:
 
 ```
 mamba install rhash
 ```
 
-</details>
-
-<details>
-<summary>With pixi</summary>
-
-```
-# for adding to your local project
-pixi add rhash
-# for installing globally
-pixi global install rhash
-```
-
-</details>
-
-Search package versions
------------------------
-
-It is possible to list all of the versions of `rhash` available on your platform:
-
-<details>
-<summary>With conda</summary>
+It is possible to list all of the versions of `rhash` available on your platform with `conda`:
 
 ```
 conda search rhash --channel conda-forge
 ```
 
-</details>
-
-<details>
-<summary>With mamba</summary>
+or with `mamba`:
 
 ```
 mamba search rhash --channel conda-forge
 ```
 
-</details>
-
-<details>
-<summary>With pixi</summary>
-
-```
-pixi search rhash --channel conda-forge
-```
-
-</details>
-
-<details>
-<summary>With mamba repoquery, which may provide more information</summary>
+Alternatively, `mamba repoquery` may provide more information:
 
 ```
 # Search all versions available on your platform:
@@ -150,8 +107,6 @@ mamba repoquery whoneeds rhash --channel conda-forge
 # List dependencies of `rhash`:
 mamba repoquery depends rhash --channel conda-forge
 ```
-
-</details>
 
 
 About conda-forge
