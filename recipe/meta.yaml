@@ -11,6 +11,8 @@ source:
   patches:
     # https://github.com/rhash/RHash/pull/285
     - 0001-Fix-install_name-on-OSX.patch
+    # https://github.com/rhash/RHash/commit/b22096806e2ec7416002ca2e9d24966dcd48372f
+    - 0002-Fix-InterlockedCompareExchange.patch  # [win]
 
 build:
   number: 3
