@@ -14,7 +14,6 @@ source:
 
 build:
   number: 3
-  skip: true  # [win and not win64]
   run_exports:
     - {{ pin_subpackage("rhash", max_pin="x") }}
 
@@ -22,8 +21,8 @@ requirements:
   build:
     - {{ compiler('c') }}
     - {{ stdlib("c") }}
-    - make  # [unix]
     - autotools_clang_conda  # [win]
+    - make  # [unix]
 
 test:
   requires:
