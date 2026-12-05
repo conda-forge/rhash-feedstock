@@ -13,8 +13,8 @@ source:
     - 0001-Fix-install_name-on-OSX.patch
 
 build:
-  number: 2
-  skip: true  # [win]
+  number: 3
+  skip: true  # [win and not win64]
   run_exports:
     - {{ pin_subpackage("rhash", max_pin="x") }}
 
@@ -23,18 +23,25 @@ requirements:
     - {{ compiler('c') }}
     - {{ stdlib("c") }}
     - make  # [unix]
+    - autotools_clang_conda  # [win]
 
 test:
   requires:
     - cctools  # [osx]
   commands:
-    - test -f "$PREFIX/include/rhash.h"
+    - test -f "$PREFIX/include/rhash.h"  # [unix]
     - test -f "$PREFIX/lib/librhash${SHLIB_EXT}"  # [unix]
     - test -f "$PREFIX/lib/librhash.so.1"  # [linux]
     - test -f "$PREFIX/lib/librhash.1.dylib"  # [osx]
     # Ensure the library has the correct install_name
     - otool -l $PREFIX/lib/librhash.{{ version }}.dylib | grep name | grep librhash.1.dylib  # [osx]
+    - 'if not exist "%LIBRARY_INC%\rhash.h" exit /b 1'  # [win]
+    - 'if not exist "%LIBRARY_INC%\rhash_torrent.h" exit /b 1'  # [win]
+    - 'if not exist "%LIBRARY_BIN%\librhash.dll" exit /b 1'  # [win]
+    - 'if not exist "%LIBRARY_LIB%\rhash.lib" exit /b 1'  # [win]
     - rhash --version
+    - type NUL > rhash-empty.txt  # [win]
+    - rhash --sha256 --simple rhash-empty.txt | findstr /i e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  # [win]
 
 about:
   home: http://rhash.anz.ru/
