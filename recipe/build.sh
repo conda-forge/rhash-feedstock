@@ -3,6 +3,8 @@
 set -ex
 
 if [ "${target_platform}" = win-64 ]; then
+    # Restore the CRT aliases (read, strdup) omitted by -nostdlib.
+    LDFLAGS="${LDFLAGS} -loldnames"
     # Select the Windows rules even if the shell reports its OS as MSYS.
     ./configure --prefix="${PREFIX}" --target=x86_64-w64-mingw32 \
         --extra-cflags="${CFLAGS}" --extra-ldflags="${LDFLAGS}" \
