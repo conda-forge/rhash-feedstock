@@ -9,7 +9,7 @@ source:
   url: https://github.com/rhash/RHash/archive/v{{ version }}.tar.gz
   sha256: fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6
   patches:
-    # https://github.com/rhash/RHash/pull/285
+    # https://github.com/rhash/RHash/pull/340
     - 0001-Fix-install_name-on-OSX.patch
 
 build:
